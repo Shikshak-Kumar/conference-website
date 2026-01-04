@@ -174,9 +174,8 @@ function Navbar(): JSX.Element {
                           {link.subMenu && (
                             <Dropdown
                               fill="white"
-                              className={`ml-2 transition-transform duration-700 ${
-                                show === link.title ? 'rotate-180' : 'rotate-0'
-                              }`}
+                              className={`ml-2 transition-transform duration-700 ${show === link.title ? 'rotate-180' : 'rotate-0'
+                                }`}
                             />
                           )}
                         </button>
@@ -186,13 +185,16 @@ function Navbar(): JSX.Element {
                     </div>
                     <span className="after:absolute after:-bottom-1 after:left-1/2 after:w-0 after:transition-all after:h-0.5 after:bg-white after:group-hover:w-3/6  "></span>
                     <span className="after:absolute after:-bottom-1 after:right-1/2 after:w-0 after:transition-all after:h-0.5 after:bg-white after:group-hover:w-3/6"></span>
-                    {show === link.title && link.subMenu && (
-                      <div
-                        className="subMenu absolute z-[9] mt-8 min-w-[150px] whitespace-nowrap rounded-md left-[-15px] gradient-bg px-2 py-1 flex flex-col justify-center space-y-0"
-                        onMouseEnter={handleSubMenuEnter}
-                        onMouseLeave={handleSubMenuLeave}
-                      >
-                        {link.subMenu.map((subL: LinkItem, index: number) => (
+                    <div
+                      className={`subMenu absolute z-[9] mt-8 min-w-[150px] whitespace-nowrap rounded-md left-[-15px] gradient-bg px-2 py-1 flex flex-col justify-center space-y-0 transition-all duration-700 ease-in-out origin-top ${show === link.title
+                          ? 'opacity-100 translate-y-0 pointer-events-auto'
+                          : 'opacity-0 -translate-y-2 pointer-events-none'
+                        }`}
+                      onMouseEnter={handleSubMenuEnter}
+                      onMouseLeave={handleSubMenuLeave}
+                    >
+                      {link.subMenu &&
+                        link.subMenu.map((subL: LinkItem, index: number) => (
                           <Link
                             href={subL.ref}
                             key={subL.title}
@@ -205,30 +207,38 @@ function Navbar(): JSX.Element {
                             onKeyDown={(e) => {
                               const currentIndex = index;
                               const maxIndex = link.subMenu!.length - 1;
-                              
+
                               if (e.key === 'ArrowDown') {
                                 e.preventDefault();
-                                const nextIndex = currentIndex === maxIndex ? 0 : currentIndex + 1;
+                                const nextIndex =
+                                  currentIndex === maxIndex
+                                    ? 0
+                                    : currentIndex + 1;
                                 setFocusedSubMenuItem(nextIndex);
                                 subMenuRefs.current[nextIndex]?.focus();
                               }
-                              
+
                               if (e.key === 'ArrowUp') {
                                 e.preventDefault();
-                                const prevIndex = currentIndex === 0 ? maxIndex : currentIndex - 1;
+                                const prevIndex =
+                                  currentIndex === 0
+                                    ? maxIndex
+                                    : currentIndex - 1;
                                 setFocusedSubMenuItem(prevIndex);
                                 subMenuRefs.current[prevIndex]?.focus();
                               }
-                              
+
                               if (e.key === 'Escape') {
                                 e.preventDefault();
                                 setShow(null);
                                 setFocusedSubMenuItem(-1);
                                 // Focus back to the main menu button
-                                const button = e.currentTarget.closest('.subMenu')?.parentElement?.querySelector('button');
+                                const button = e.currentTarget.closest(
+                                  '.subMenu'
+                                )?.parentElement?.querySelector('button');
                                 (button as HTMLButtonElement)?.focus();
                               }
-                              
+
                               if (e.key === 'Tab') {
                                 setShow(null);
                                 setFocusedSubMenuItem(-1);
@@ -238,8 +248,7 @@ function Navbar(): JSX.Element {
                             {subL.title}
                           </Link>
                         ))}
-                      </div>
-                    )}
+                    </div>
                   </div>
                 </div>
               ))}
@@ -247,11 +256,10 @@ function Navbar(): JSX.Element {
           )}
           {isTablet && (
             <div
-              className={`fixed inset-0 z-[98] bg-[#1B1130]/90 backdrop-blur-md transition-all duration-500 ${
-                drop
+              className={`fixed inset-0 z-[98] bg-[#1B1130]/90 backdrop-blur-md transition-all duration-500 ${drop
                   ? 'opacity-100'
                   : 'opacity-0 -translate-y-full pointer-events-none'
-              }`}
+                }`}
             >
               {drop && <NavDrop setDrop={setDrop} ref={menuRef} />}
             </div>

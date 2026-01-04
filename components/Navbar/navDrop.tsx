@@ -42,26 +42,29 @@ const NavDrop = forwardRef<HTMLDivElement, INavDropProp>(
                         <div className="text-white">{link.title}</div>
                         <Dropdown
                           fill="white"
-                          className={`ml-2 transition-transform duration-500 ${
-                            show === link.title ? 'rotate-180' : 'rotate-0'
-                          }`}
+                          className={`ml-2 transition-transform duration-500 ${show === link.title ? 'rotate-180' : 'rotate-0'
+                            }`}
                         />
                       </div>
-                      {show && show === link.title && (
-                        <div className="flex flex-col py-6 w-full">
-                          {link.subMenu.map((sub) => (
-                            <Link href={sub.ref} key={sub.ref}>
-                              <div
-                                data-test={`nav-sub-${sub.title}`}
-                                onClick={() => setDrop(false)}
-                                className="h-[40px] flex navbg items-center p-6 hover:text-black text-white cursor-pointer"
-                              >
-                                {sub.title}
-                              </div>
-                            </Link>
-                          ))}
+                      <div
+                        className={`grid transition-all duration-500 ease-in-out ${show === link.title ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="flex flex-col py-6 w-full">
+                            {link.subMenu.map((sub) => (
+                              <Link href={sub.ref} key={sub.ref}>
+                                <div
+                                  data-test={`nav-sub-${sub.title}`}
+                                  onClick={() => setDrop(false)}
+                                  className="h-[40px] flex navbg items-center p-6 hover:text-black text-white cursor-pointer"
+                                >
+                                  {sub.title}
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
                         </div>
-                      )}
+                      </div>
                     </div>
                   ) : (
                     <div className="text-white" onClick={() => setDrop(false)}>
